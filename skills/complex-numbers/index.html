@@ -598,7 +598,7 @@ if(assignment){
 }
 $('teacher-settings').hidden=!!preset||!!imagPreset||!!sharedPreset||!!assignment;
 if(lockedMode){$('guided').disabled=true;$('independent').disabled=true; $('guided').hidden=lockedMode!=='guided'; $('independent').hidden=lockedMode!=='independent';}
-if(sharedPreset&&query.has('assignment')){const back=new URL('../../',location.href);back.searchParams.set('assignment',query.get('assignment'));$('assignment-back').href=back.href;$('assignment-back').hidden=false;}
+if(sharedPreset&&(query.has('assignment')||query.has('a'))){const back=new URL('../../',location.href);for(const k of ['assignment','a','t'])if(query.has(k))back.searchParams.set(k,query.get(k));$('assignment-back').href=back.href;$('assignment-back').hidden=false;}
 window.addEventListener('hashchange',()=>location.reload());
 </script>
 </body>
