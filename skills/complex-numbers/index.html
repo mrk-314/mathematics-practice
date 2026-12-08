@@ -30,6 +30,7 @@ td{background:#f0f4fb;border:1px solid var(--line);border-radius:9px;height:67px
  .type-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}.type-options label,.remember{display:flex;align-items:center;gap:8px;font-weight:650}.type-options input,.remember input{width:19px;min-height:19px;height:19px;flex:none;accent-color:var(--brand)}#teacher-settings h2{margin-top:12px}#teacher-settings .settings-grid{margin-bottom:18px}@media(max-width:500px){.type-options{grid-template-columns:1fr}}
 
 #imag-answer-panel label{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}#imag-answer-label{display:block;white-space:normal;line-height:1.4}#imag-answer-panel #imag-answer{display:block;width:100%;max-width:220px;margin:0;box-sizing:border-box}#imag-answer-panel[data-result="incorrect"] #imag-answer{background:#ffe3e3;border-color:#a9343b;color:#6e1f26}#imag-answer-panel[data-result="incorrect"] #imag-answer:focus{outline-color:#a9343b}
+#imag-answer-panel #imag-answer-label{display:block;margin:8px 0 10px;}#imag-answer-panel #imag-answer{display:block;margin:0 0 10px;max-width:220px;width:100%;}
 </style>
 </head>
 <body>
@@ -56,7 +57,7 @@ td{background:#f0f4fb;border:1px solid var(--line);border-radius:9px;height:67px
 <div class="row"><h2 id="imag-title" tabindex="-1">Imaginary Number Practice</h2><span class="count" id="imag-score"></span></div>
 <form id="imag-form" novalidate>
 <div class="problem" id="imag-expression"></div>
-<div class="extra" id="imag-answer-panel"><p id="imag-guide" hidden></p><label><span id="imag-answer-label">Simplified answer</span><input aria-describedby="imag-entry-help" class="math-entry" id="imag-answer" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p id="imag-entry-help">For example, type <b>15i</b> or <b>−15</b>. Leave out a coefficient of 1 before <i>i</i>.</p></div>
+<div class="extra" id="imag-answer-panel"><p id="imag-guide" hidden></p><label for="imag-answer" id="imag-answer-label">Simplified answer</label><input aria-describedby="imag-entry-help" class="math-entry" id="imag-answer" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="imag-entry-help">For example, type <b>15i</b> or <b>−15</b>. Leave out a coefficient of 1 before <i>i</i>.</p></div>
 <div class="actions"><button id="imag-check" class="primary" type="submit">Check answer</button><button id="imag-square" class="square-tool" type="button" aria-label="Insert exponent 2" title="Insert ²" hidden><var>x</var><sup>2</sup></button><button id="imag-hint" type="button">Hint</button><button id="imag-next" type="button">New problem</button></div>
 <p id="imag-feedback" class="feedback" role="status"></p>
 </form>
