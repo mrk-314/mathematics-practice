@@ -32,6 +32,7 @@ td{background:#f0f4fb;border:1px solid var(--line);border-radius:9px;height:67px
 </head>
 <body>
 <main>
+<a id="assignment-back" hidden style="display:inline-block;margin-bottom:14px;color:var(--brand);font-weight:700">← Assigned skills</a>
 <header><p class="eyebrow"><a href="../../" style="color:inherit">Mathematics Practice</a></p><h1>Imaginary &amp; complex numbers</h1><p class="intro">Simplify imaginary expressions and practice operations with complex numbers.</p></header>
 <nav class="sections" id="sections" aria-label="Practice sections"><button type="button" data-section="complex" aria-pressed="true">Complex Number Practice</button><button type="button" data-section="imag" aria-pressed="false">Imaginary Number Practice</button></nav>
 <div id="set-banner" class="set-banner" hidden><h2 id="set-title"></h2><p id="set-progress" role="status"></p></div>
@@ -112,7 +113,9 @@ if(sharedPreset)useConfig(sharedPreset);
 else if(!preset&&!imagPreset&&query.get('practice')!=='custom'){try{const saved=validateConfig(JSON.parse(localStorage.getItem(storageKey)));if(saved)useConfig(saved);rememberSettings=localStorage.getItem(storageKey+'-remember')!=='false'}catch{}}
 if(imagPreset&&imagKeys.includes(query.get('kind')))imagTypes=[query.get('kind')];
 
-let mode='guided', stage=0, solved=0, success=false, factors=example, slots=[], values={}, selected=null, lastProduct=null, combineStep=0, picks=[], operation=null, identified=false, mixBag=[];
+const requestedMode=query.get('mode');
+const lockedMode=sharedPreset&&['guided','independent'].includes(requestedMode)?requestedMode:null;
+let mode=lockedMode||'guided', stage=0, solved=0, success=false, factors=example, slots=[], values={}, selected=null, lastProduct=null, combineStep=0, picks=[], operation=null, identified=false, mixBag=[];
 const opNames={add:'Add',subtract:'Subtract',multiply:'Multiply'};
 const opSigns={add:' + ',subtract:' − ',multiply:' '};
 const combineHeadings=['4a. Select the real terms','4b. Add the real terms','4c. Select the imaginary terms','4d. Add the imaginary terms','4e. Write the final answer'];
@@ -322,7 +325,7 @@ $('workspace').addEventListener('click',e=>{const b=e.target.closest('button');i
 $('workspace').addEventListener('dragstart',e=>{const b=e.target.closest('[data-term]');if(b&&!b.disabled&&movable()){e.dataTransfer.setData('application/x-box-term',b.dataset.term);e.dataTransfer.effectAllowed='move'}});
 $('workspace').addEventListener('dragover',e=>{if(movable()&&e.target.closest('[data-slot]')&&Array.from(e.dataTransfer.types).includes('application/x-box-term'))e.preventDefault()});
 $('workspace').addEventListener('drop',e=>{const b=e.target.closest('[data-slot]'),id=e.dataTransfer.getData('application/x-box-term');if(b&&id!==''){e.preventDefault();place(Number(b.dataset.slot),Number(id))}});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.mode||(assignment&&success))return;mode=b.dataset.mode;restart();say('Mode changed. Start this problem from the beginning.')}));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(lockedMode||mode===b.dataset.mode||(assignment&&success))return;mode=b.dataset.mode;restart();say('Mode changed. Start this problem from the beginning.')}));
 $('workspace').addEventListener('focusin',e=>{
   const key=e.target.dataset.field;
   if(key&&/^p[0-3]$/.test(key))lastProduct=key;
@@ -592,6 +595,8 @@ if(assignment){
  if(!preset&&!imagPreset&&!sharedPreset){fillTeacherForm();publishStudentLink();}
 }
 $('teacher-settings').hidden=!!preset||!!imagPreset||!!sharedPreset||!!assignment;
+if(lockedMode){$('guided').disabled=true;$('independent').disabled=true; $('guided').hidden=lockedMode!=='guided'; $('independent').hidden=lockedMode!=='independent';}
+if(sharedPreset&&query.has('assignment')){const back=new URL('../../',location.href);back.searchParams.set('assignment',query.get('assignment'));$('assignment-back').href=back.href;$('assignment-back').hidden=false;}
 window.addEventListener('hashchange',()=>location.reload());
 </script>
 </body>
