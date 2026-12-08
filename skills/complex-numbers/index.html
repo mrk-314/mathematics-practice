@@ -83,7 +83,7 @@ td{background:#f0f4fb;border:1px solid var(--line);border-radius:9px;height:67px
 </section>
 
 </main>
-<script>
+<script src="../../analytics.js?v=8"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 const example=[[3,2],[4,-5]];
@@ -162,7 +162,8 @@ function nextOperation(){
  }
  return mixBag.shift();
 }
-function restart(f=factors,op=operation){factors=f;operation=op;identified=false;slots=[null,null,null,null];values={};selected=null;lastProduct=null;combineStep=0;picks=[null,null,null,null];stage=0;success=false;draw();say('')}
+let complexEventId=MPStats.id();
+function restart(f=factors,op=operation){if(f!==factors||op!==operation)complexEventId=MPStats.id();factors=f;operation=op;identified=false;slots=[null,null,null,null];values={};selected=null;lastProduct=null;combineStep=0;picks=[null,null,null,null];stage=0;success=false;draw();say('')}
 function movable(){return !success&&(mode==='independent'||stage===0)}
 function markInvalid(keys){document.querySelectorAll('#workspace input').forEach(el=>{if(keys.includes(el.dataset.field))el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')})}
 function isMultiply(){return operation==='multiply'}
@@ -447,6 +448,7 @@ function showProgress(){
  $('set-progress').textContent=complete?n+' of '+n+' complete':'Problem '+(cursor+1)+' of '+n+' · '+(cursor+(doneNow()?1:0))+' complete';
 }
 function recordCompletion(){
+ MPStats.count(view==='imag'?'imag':'complex',view==='imag'?imagEventId:complexEventId);
  if(!assignment)return;
  try{sessionStorage.setItem(loaded.key,String(cursor+1))}catch{}
  showProgress();
@@ -499,7 +501,8 @@ function startImagGuide(){
  imagFeedback('Let’s work through it together.');
  $('imag-answer').focus();
 }
-function newImag(p){
+let imagEventId=MPStats.id();
+function newImag(p){imagEventId=MPStats.id();
  imagProblem=p;imagDone=false;
  setImagStage(0);
  $('imag-expression').innerHTML=showProblem(p);
