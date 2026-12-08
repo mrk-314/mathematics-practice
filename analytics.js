@@ -1,5 +1,5 @@
 /* Paste the deployed Apps Script /exec URL between the quotes below. */
-const MP_STATS_URL = '';
+const MP_STATS_URL = 'https://script.google.com/macros/s/AKfycbxvup7ag5yPUwp_xohdLJwkZFKXs5xqBOBBbKrOx6SRV-zGxtLkPVOFvoiYievQolNYVQ/exec';
 const MPStats = (() => {
   const key='mp-completion-queue-v1'; let queue=[],busy=false;
   try { queue=JSON.parse(localStorage.getItem(key)||'[]'); if(!Array.isArray(queue))queue=[]; } catch {queue=[];}
