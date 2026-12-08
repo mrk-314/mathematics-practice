@@ -28,6 +28,8 @@ td{background:#f0f4fb;border:1px solid var(--line);border-radius:9px;height:67px
 #imag-answer-panel[data-result="incorrect"] #imag-answer{background:#ffe3e3;border-color:#a9343b;color:#6e1f26}
 #imag-answer-panel[data-result="correct"] #imag-answer{background:#dff3e5;border-color:#417f59;color:#174d32;opacity:1;-webkit-text-fill-color:#174d32}
  .type-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px}.type-options label,.remember{display:flex;align-items:center;gap:8px;font-weight:650}.type-options input,.remember input{width:19px;min-height:19px;height:19px;flex:none;accent-color:var(--brand)}#teacher-settings h2{margin-top:12px}#teacher-settings .settings-grid{margin-bottom:18px}@media(max-width:500px){.type-options{grid-template-columns:1fr}}
+
+#imag-answer-panel label{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}#imag-answer-label{display:block;white-space:normal;line-height:1.4}#imag-answer-panel #imag-answer{display:block;width:100%;max-width:220px;margin:0;box-sizing:border-box}#imag-answer-panel[data-result="incorrect"] #imag-answer{background:#ffe3e3;border-color:#a9343b;color:#6e1f26}#imag-answer-panel[data-result="incorrect"] #imag-answer:focus{outline-color:#a9343b}
 </style>
 </head>
 <body>
@@ -519,17 +521,17 @@ $('imag-form').addEventListener('submit',e=>{
     setImagStage(2);
     imagFeedback('Now simplify the product.');
    }else if(checkTerm(el.value,a*b,1)||checkTerm(el.value,a*b,0)){
-    imagFeedback('You have the coefficient. Include i² because both factors have an i.');
+    setImagResult('incorrect');imagFeedback('You have the coefficient. Include i² because both factors have an i.','bad');
    }else{
-    imagFeedback('Multiply '+minus(a)+' by '+minus(b)+', then attach i².');
+    setImagResult('incorrect');imagFeedback('Multiply '+minus(a)+' by '+minus(b)+', then attach i².','bad');
    }
    el.focus();return;
   }
   if(!checkTerm(el.value,an.n,an.p)){
    if(imagStage===0&&checkTerm(el.value,a*b,2)){
     setImagStage(2);imagFeedback('Now simplify the product.');el.focus();
-   }else if(imagStage===0)startImagGuide();
-   else{imagFeedback('Replace i² with −1, then multiply '+minus(a*b)+' by −1.');el.focus()}
+   }else if(imagStage===0){startImagGuide();setImagResult('incorrect');imagFeedback('Not quite. Let’s work through it together.','bad');}
+   else{setImagResult('incorrect');imagFeedback('Replace i² with −1, then multiply '+minus(a*b)+' by −1.','bad');el.focus()}
    return;
   }
  }
@@ -564,8 +566,7 @@ $('imag-hint').addEventListener('click',()=>{
 });
 $('imag-next').addEventListener('click',()=>{if(assignment)nextAssigned();else{newImag(rollImag());$('imag-answer').focus()}});
 async function copyCurrent(field,notify){
- try{await navigator.clipboard.writeText(field.value);notify('Copied.')}
- catch{field.focus();field.select();notify('Text selected. Press Ctrl+C or Command+C to copy it.')}
+ field.focus();field.select();field.setSelectionRange(0,field.value.length);let copied=false;try{copied=document.execCommand('copy')}catch{}if(!copied&&navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(field.value);copied=true}catch{}}notify(copied?'Copied.':'Text selected. Press Ctrl+C or Command+C to copy it.')
 }
 $('copy-completion').addEventListener('click',async()=>{
  const msg=$('completion-text').textContent;
