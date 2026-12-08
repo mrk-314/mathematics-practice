@@ -35,8 +35,8 @@ td{background:#f0f4fb;border:1px solid var(--line);border-radius:9px;height:67px
 </head>
 <body>
 <main>
-<a id="assignment-back" hidden style="display:inline-block;margin-bottom:14px;color:var(--brand);font-weight:700">← Assigned skills</a>
-<header><p class="eyebrow"><a href="../../" style="color:inherit">Mathematics Practice</a></p><h1>Imaginary &amp; complex numbers</h1><p class="intro">Simplify imaginary expressions and practice operations with complex numbers.</p></header>
+<a id="assignment-back" hidden style="margin-bottom:14px;color:var(--brand);font-weight:700">← Return to assigned practice</a>
+<header><p class="eyebrow"><span id="site-brand">Mathematics Practice</span></p><h1>Imaginary &amp; complex numbers</h1><p class="intro">Simplify imaginary expressions and practice operations with complex numbers.</p></header>
 <nav class="sections" id="sections" aria-label="Practice sections"><button type="button" data-section="complex" aria-pressed="true">Complex Number Practice</button><button type="button" data-section="imag" aria-pressed="false">Imaginary Number Practice</button></nav>
 <div id="set-banner" class="set-banner" hidden><h2 id="set-title"></h2><p id="set-progress" role="status"></p></div>
 <p id="broken-set" class="broken-set" hidden>This assignment link is incomplete or invalid. Ask your teacher for a fresh link. Free practice is still available below.</p>
@@ -598,6 +598,7 @@ if(assignment){
 }
 $('teacher-settings').hidden=!!preset||!!imagPreset||!!sharedPreset||!!assignment;
 if(lockedMode){$('guided').disabled=true;$('independent').disabled=true; $('guided').hidden=lockedMode!=='guided'; $('independent').hidden=lockedMode!=='independent';}
+if(!preset&&!imagPreset&&!sharedPreset&&!assignment&&!query.has('assignment')&&!query.has('practice')&&!loaded.invalid){const link=document.createElement('a');link.href='../../';link.style.color='inherit';link.textContent='Mathematics Practice';$('site-brand').replaceChildren(link);}
 if(sharedPreset&&query.has('assignment')){const back=new URL('../../',location.href);back.searchParams.set('assignment',query.get('assignment'));$('assignment-back').href=back.href;$('assignment-back').hidden=false;}
 window.addEventListener('hashchange',()=>location.reload());
 </script>
