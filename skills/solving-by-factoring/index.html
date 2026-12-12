@@ -32,7 +32,7 @@ h2{font-size:20px;line-height:1.28;letter-spacing:-.01em}h2:focus{outline:0}
 #equation{grid-area:1/2/2/4;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;font-size:clamp(1.7rem,6vw,2.65rem);color:var(--ink)}
 .eq{line-height:1.25;text-align:center}#equation>.sym{margin:0 .14em}.cell{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;border:1px solid #243349;background:#fff}
 .cell.outer{background:#f5f8fd;color:#1f3866}.north{border-top-width:2px}.west{border-left-width:2px}.south{border-bottom-width:2px}.east{border-right-width:2px}
-.cell.live{background:#f1f5ff}.cell.done{background:#f6fbf9}
+.cell.live{background:#f1f5ff}.cell.outer.live{background:#f6f7fa;color:var(--ink)}.cell.outer.live input:not([aria-invalid=true]):not(:focus){border-color:#96a5ba}.cell.done{background:#f6fbf9}
 input{width:100%;max-width:7em;min-width:0;min-height:44px;text-align:center;border:1.5px solid #7995d4;background:white;border-radius:7px;padding:4px 2px;font-size:1.19rem}
 input:focus{border-color:#3659bd;outline:2px solid #b4c9ff;outline-offset:1px}input[aria-invalid=true],button.wrong{background:#ffe4e5;border-color:#c4474e}
 input::placeholder{color:#586e94;font-style:italic;opacity:.95}.cell input{width:86%;max-width:5.5em}.xslot input{font-size:clamp(16px,3vw,1.19rem);padding:1px;max-width:3.1em;min-height:38px}
@@ -100,7 +100,7 @@ h2{font-size:17px}#count{font-size:13px}nav{gap:4px}nav button{font-size:13px;pa
 .answerline{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:1.42rem var(--math)}
 .answerline input{width:4.3em}
 .fracbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:4px 10px;color:var(--blue);font:bold 14px var(--ui)}
-.fracbtn .fraction{font:16px/1 var(--math)}
+.fracbtn .fraction{font:17px/1 var(--math);min-width:15px}
 .stack{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
 .stack input{min-height:38px;width:3.15em}
 .bar{height:2px;background:var(--ink);width:calc(100% + 5px)}
@@ -163,7 +163,7 @@ h2{font-size:17px}#count{font-size:13px}nav{gap:4px}nav button{font-size:13px;pa
 <div id="work"></div><p role="status" id="feedback"></p>
 <footer><div class="row"><button id="check" class="primary" type="submit">Check step</button><button id="prev" type="button">Back</button><button id="reset" type="button" class="quiet">Start over</button></div><button id="new" type="button">New problem</button></footer>
 </form>
-<details><summary>How do I type my answers?</summary><p class="note">In the X, type only the number beside each printed variable. For <span class="math"><var>x</var></span> or <span class="math">−<var>x</var></span>, enter 1 or −1. Use <b>x</b> for the variable and <b>x^2</b> for its square. Type a negative sign with a negative term. Enter a binomial like <b>2x-5</b> and a fraction like <b>-3/4</b>. Or select Fraction and fill the top and bottom boxes. For a repeated solution, enter it in both spaces.</p></details>
+<details><summary>How do I type my answers?</summary><p class="note">In the X, type only the number beside each printed variable. For <span class="math"><var>x</var></span> or <span class="math">−<var>x</var></span>, enter 1 or −1. Use <b>x</b> for the variable and <b>x^2</b> for its square. Type a negative sign with a negative term. Enter a binomial like <b>2x-5</b> and a fraction like <b>-3/4</b>. Or select Fraction. Enter the numerator (<var>n</var>) on top and the denominator (<var>d</var>) on the bottom. For a repeated solution, enter it in both spaces.</p></details>
 </section>
 <div id="example" hidden><label for="kind">New problems</label><select id="kind"><option value="mixed">Mixed trinomials</option><option value="unit">Leading coefficient of 1</option><option value="nonunit">Leading coefficient above 1</option><option value="gcf">Factor out a GCF first</option></select><button id="sample">Worksheet example</button></div>
 </main>
@@ -297,9 +297,9 @@ function displayProblem(){
   const isOuter=headers.includes(k),area=$(k);
   const live=!guided()||step===(isOuter?4:3);
   for(const tone of ['violet','teal','amber','rose','tone'])area.classList.remove(tone);
-  const tintKey=isOuter&&[4,5].includes(step)?k:!isOuter&&step===3?targetKey(k):null;
+  const tintKey=isOuter&&step===5?k:!isOuter&&step===3?targetKey(k):null;
   if(tintKey&&tint(tintKey))for(const tone of tint(tintKey).trim().split(' '))area.classList.add(tone);
-  area.classList.toggle('live',live);area.classList.toggle('done',!live&&step>(isOuter?4:3));
+  area.classList.toggle('live',live);area.classList.toggle('done',!live&&step>4);
   let html='';
   if(!guided())html=input(k);
   else if(!isOuter&&step===3){
@@ -351,7 +351,7 @@ function activePair(i=current){return binomial(values['f'+i])}
 function rootInput(i){
  const k='r'+i,split=values[k+'frac'];
  const field=split?'<span class="stack">'+input(k+'num')+'<span class="bar"></span>'+input(k+'den')+'</span>':input(k);
- const icon='<span class="fraction" aria-hidden="true"><span>1</span><span>2</span></span>';
+ const icon='<span class="fraction" aria-hidden="true"><span><var>n</var></span><span><var>d</var></span></span>';
  return '<span class="answerline"><span><var>x</var> =</span>'+field+
   '<button type="button" class="fracbtn" aria-pressed="'+!!split+'" data-frac="'+k+'" aria-label="'+(split?'Switch to one box':'Use a fraction')+' for solution '+i+'">'+icon+(split?'One box':'Fraction')+'</button></span>';
 }
@@ -499,11 +499,29 @@ function check(){
   placed={};selected=null;return next('Correct. Use the pair to split the middle term.');
  }
  if(step===4){
-  const [u,v,w,z]=outside(),prods=[u*w,v*w,u*z,v*z],expected=[a,number(placed.tr),number(placed.bl),c];
-  const invalid=headers.filter((k,i)=>!Number.isFinite([u,v,w,z][i]));
-  if(invalid.length)return wrong('Use an x term for the first factor on each edge and a constant for the second.',...invalid);
-  const bad=prods.findIndex((val,i)=>val!==expected[i]);
-  if(bad>=0)return wrong('Check the product in the '+['upper left','upper right','lower left','lower right'][bad]+' box.',headers[bad%2],headers[2+Math.floor(bad/2)]);
+  const entries=outside(),[u,v,w,z]=entries;
+  const right=number(placed.tr),bottom=number(placed.bl);
+  for(const key of headers)$('in-'+key).removeAttribute('aria-invalid');
+  if(u*w!==a||v*w!==right||u*z!==bottom||v*z!==c){
+   // The reduced trinomial is primitive. Its row and column factors are
+   // determined up to reversing all four signs, even when the terms swap.
+   const row=gcd(a,right),col=a/row;
+   const standard=[col,right/row,row,bottom/col];
+   const matches=sign=>entries.reduce((count,n,i)=>count+Number(n===sign*standard[i]),0);
+   // Break ties using the x terms, then prefer positive leading coefficients.
+   const direct=matches(1),reverse=matches(-1);
+   const leadScore=sign=>Number(u===sign*col)+Number(w===sign*row);
+   const orientation=reverse>direct||(reverse===direct&&leadScore(-1)>leadScore(1))?-1:1;
+   const expected=standard.map(n=>orientation*n);
+   const bad=headers.filter((key,i)=>entries[i]!==expected[i]);
+   const missing=bad.filter(key=>!clean(values[key]));
+   const invalid=bad.filter(key=>!Number.isFinite(entries[headers.indexOf(key)]));
+   const signsOnly=bad.every(key=>{const i=headers.indexOf(key);return entries[i]===-expected[i]});
+   if(missing.length===bad.length)return wrong('Fill in the remaining row and column factors.',...bad);
+   if(invalid.length)return wrong('Use x terms on the first row and column, and numbers on the other two. Check the marked entries.',...bad);
+   if(signsOnly)return wrong(bad.length===1?'Check the sign of the marked factor.':'Check the signs of the marked factors.',...bad);
+   return wrong(bad.length===1?'Recheck the marked factor against both products.':'Recheck the marked factors. Multiply across each row and column to check your work.',...bad);
+  }
   return next('Correct. The outside terms form two binomials.');
  }
  if(step===5){
