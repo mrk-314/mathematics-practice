@@ -63,6 +63,81 @@ h2{font-size:17px}#count{font-size:13px}nav{gap:4px}nav button{font-size:13px;pa
 .fraction span:first-child{border-bottom:1.5px solid currentColor;padding:0 .14em .06em}
 #equation>span{flex-shrink:0}
 @media(max-width:390px){.xslot input{padding-inline:0;letter-spacing:-.05em}}
+.center{text-align:center}
+.coefficient{display:flex;align-items:center;justify-content:center;width:100%;gap:2px;font:1.2rem var(--math)}
+.coefficient input{width:3.05em;flex:1;min-width:0}
+.coefficient span{white-space:nowrap}
+.xslot{width:34%}.xslot.top,.xslot.bottom{width:40%;left:30%}
+.xslot .signed{width:auto;min-width:88%;padding-inline:2px}
+.xslot .stored{white-space:nowrap}
+#productGoal,#sumGoal{font-family:var(--math);font-size:1.12em}
+.violet{--paper:#f3edff;--pen:#5c3295;--border:#ae8bd8}
+.teal{--paper:#ddf6f3;--pen:#06635e;--border:#65b7af}
+.amber{--paper:#fff1d6;--pen:#844406;--border:#dc9e4c}
+.rose{--paper:#ffe8ee;--pen:#a02952;--border:#de86a5}
+.cell.tone,.tone .stored,.tone .target,.tone.signed,.tone.factor,.zero.tone{background:var(--paper);color:var(--pen)}
+.cell.tone input,.tone.factor,.tone.signed,.zero.tone input{border-color:var(--border);color:var(--pen)}
+.tone .target.filled{font-weight:bold}
+.tone .target:enabled:hover,.tone.signed:enabled:hover,.tone.factor:enabled:hover{background:var(--paper);box-shadow:inset 0 0 0 2px var(--pen)}
+.tone.signed.chosen{box-shadow:0 0 0 3px var(--pen)}
+.tone.signed.used{opacity:.48}
+.cell .target.wrong,.cell .target.wrong:hover{background:#ffd7d9;color:#841a25}
+.rule{font-size:15px;margin:12px 0}.rule strong{color:var(--blue)}
+.product{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.factor{font:inherit;background:#f1f5ff;color:var(--blue);padding:4px 9px;white-space:nowrap}
+.zero{padding:8px 12px;border-radius:10px;white-space:nowrap}
+.zero input{width:5em}
+#review{font-size:14px;min-height:34px;color:var(--blue);padding:5px 10px;margin:5px 0}
+.solve{background:#f7f9fe;border:1px solid #d2dcee;border-radius:14px;padding:14px;text-align:center;margin:14px auto;max-width:540px}
+.solve p{margin:12px 0 6px}
+.solve label.pair{font:inherit;margin:10px 0 0;flex-wrap:wrap}
+.solve label.pair input{width:4em}
+.main-equation{font-size:clamp(25px,4vw,34px);margin:0 0 12px}
+.choices{display:inline-flex;gap:4px;max-width:100%;padding:4px;border-radius:11px;background:#e5ebf6}
+.choices button{flex:1 1 auto;background:transparent;color:#394c72;border:1px solid transparent;font-size:15px;padding:6px 13px;min-height:40px}
+.choices button[aria-pressed=true]{background:white;color:#253e9c;border-color:#bccbee;box-shadow:0 1px 3px #20376418}
+.pair.final{margin:15px auto 4px}
+.answerline{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:1.42rem var(--math)}
+.answerline input{width:4.3em}
+.fracbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:4px 10px;color:var(--blue);font:bold 14px var(--ui)}
+.fracbtn .fraction{font:16px/1 var(--math)}
+.stack{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.stack input{min-height:38px;width:3.15em}
+.bar{height:2px;background:var(--ink);width:calc(100% + 5px)}
+.past{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:8px;padding:10px 6px;background:#ecf8f2;border-radius:10px;margin:10px auto;max-width:540px}
+.past .note,.tick{color:var(--green);font-weight:bold}
+.past .math{white-space:nowrap}
+.tick{font-size:20px}
+@media(max-width:600px){
+ #worksheet{grid-template-columns:30% 35% 35%;grid-template-rows:52px 153px repeat(3,61px);height:auto}
+ #cross{grid-area:2/1/3/4;justify-self:center;width:min(100%,266px);margin:0 0 8px}
+ #equation{grid-area:1/1/2/4}
+ #u,#v{grid-row:3!important}#w,#tl,#tr{grid-row:4!important}#z,#bl,#br{grid-row:5!important}
+ .xslot input,.xslot .stored,.xslot .signed{font-size:1.12rem;letter-spacing:normal}
+ .solve{padding:12px 6px}.choices button{font-size:14px;padding-inline:8px}
+ .zero{padding:6px}.zero input{width:4.3em}.equations{gap:6px}
+ .fracbtn{font-size:13px;padding-inline:7px}.answerline{gap:6px}
+ .past .note{width:100%;text-align:center}.past{gap:4px}
+ .pair.long input{width:8.1em}
+}
+@media(max-width:365px){
+ .zero{padding:5px 3px}.zero input{width:3.8em}.zero{gap:3px}
+ .answerline>input{width:3.7em}.choices button{font-size:13px;padding:4px}
+ .factor{padding-inline:4px}
+}
+.coefficient{gap:0}.coefficient>span{margin-left:5px}
+.answerline,.stack,.fracbtn,.product,.zero{gap:0}
+.answerline>input,.answerline>.stack{margin:0 10px}
+.stack .bar{margin:5px 0}
+.fracbtn .fraction{margin-right:7px}
+.product .factor{margin:2px 3px}
+.zero input{margin-right:6px}
+.solve label.pair{gap:0}.solve label.pair input{margin-inline:6px}
+.equations>.note{padding:0 3px}
+@media(max-width:365px){
+ .answerline>input,.answerline>.stack{margin-inline:6px}
+ .zero input{margin-right:3px}.product .factor{margin-inline:2px}
+}
 </style></head><body><main>
 <a id="back" hidden>← Return to assigned practice</a>
 <div class="brand">Mathematics Practice</div>
@@ -74,6 +149,7 @@ h2{font-size:17px}#count{font-size:13px}nav{gap:4px}nav button{font-size:13px;pa
 <button id="hint" type="button" aria-controls="tip" aria-expanded="false"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 20h4M11 23h2"/></svg>Hint</button></div>
 <p id="tip" hidden role="status"></p>
 <div id="reduction"></div>
+<button id="review" type="button" aria-expanded="false" aria-controls="worksheet" hidden>Show X and box</button>
 <div id="worksheet">
 <div id="cross" role="group" aria-label="Product and sum diagram">
 <svg viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M42 18L158 142 M42 142L158 18" fill="none" stroke="#162538" stroke-width="2.3" vector-effect="non-scaling-stroke"/></svg>
@@ -87,7 +163,7 @@ h2{font-size:17px}#count{font-size:13px}nav{gap:4px}nav button{font-size:13px;pa
 <div id="work"></div><p role="status" id="feedback"></p>
 <footer><div class="row"><button id="check" class="primary" type="submit">Check step</button><button id="prev" type="button">Back</button><button id="reset" type="button" class="quiet">Start over</button></div><button id="new" type="button">New problem</button></footer>
 </form>
-<details><summary>How do I type my answers?</summary><p class="note">Use <b>x</b> for the variable and <b>x^2</b> for its square. Type a negative sign with a negative term. Enter a binomial like <b>2x-5</b> and a fraction like <b>-3/4</b>. For a repeated solution, enter it in both spaces.</p></details>
+<details><summary>How do I type my answers?</summary><p class="note">In the X, type only the number beside each printed variable. For <span class="math"><var>x</var></span> or <span class="math">−<var>x</var></span>, enter 1 or −1. Use <b>x</b> for the variable and <b>x^2</b> for its square. Type a negative sign with a negative term. Enter a binomial like <b>2x-5</b> and a fraction like <b>-3/4</b>. Or select Fraction and fill the top and bottom boxes. For a repeated solution, enter it in both spaces.</p></details>
 </section>
 <div id="example" hidden><label for="kind">New problems</label><select id="kind"><option value="mixed">Mixed trinomials</option><option value="unit">Leading coefficient of 1</option><option value="nonunit">Leading coefficient above 1</option><option value="gcf">Factor out a GCF first</option></select><button id="sample">Worksheet example</button></div>
 </main>
@@ -102,6 +178,8 @@ const config={types:allowed.length?allowed:types.slice(),maxA:limit(q.get('maxA'
 const locked=modes.slice(1).includes(q.get('mode'))?q.get('mode'):null;
 const guided=()=>mode==='guided';
 let mode=locked||'guided',problem,step,values={},placed={},selected=null,done=false,solved=0,credited=false;
+let colors=q.get('colors')!=='0';
+let current=1,route='answer',part=0,showBox=false;
 const pick=list=>list[Math.floor(Math.random()*list.length)];
 function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
 const sign=n=>n<0?'−':'+';
@@ -154,30 +232,53 @@ function randomProblem(){
  return p;
 }
 const sample={a:3,b:-20,c:12,g:1};
-const labels={ac:'Top of X, product ac',b:'Bottom of X, coefficient b',m:'Left integer',n:'Right integer',u:'First column factor',v:'Second column factor',w:'First row factor',z:'Second row factor',tl:'Upper left term',tr:'Upper right term',bl:'Lower left term',br:'Lower right term',g:'Greatest common factor',reduced:'Reduced trinomial',f1:'First factor',f2:'Second factor',r1:'First solution',r2:'Second solution'};
+const labels={move:'Signed number to add to each side',divisor:'Number to divide both sides by',r1num:'First numerator',r1den:'First denominator',r2num:'Second numerator',r2den:'Second denominator',ac:'Top of X, product ac',b:'Bottom of X, coefficient b',m:'Left integer',n:'Right integer',u:'First column factor',v:'Second column factor',w:'First row factor',z:'Second row factor',tl:'Upper left term',tr:'Upper right term',bl:'Lower left term',br:'Lower right term',g:'Greatest common factor',reduced:'Reduced trinomial',f1:'First factor',f2:'Second factor',r1:'First solution',r2:'Second solution'};
 const corners=['tl','tr','bl','br'],headers=['u','v','w','z'],cross=['ac','b','m','n'];
 function input(k){
  const prompt=guided()&&(k==='ac'||k==='b')?' placeholder="'+k+'"':'';
- return '<input id="in-'+k+'" aria-label="'+labels[k]+'" data-key="'+k+'"'+prompt+' maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="off">';
+ const hint=cross.includes(k)?' (coefficient only)':'';
+ return '<input id="in-'+k+'" aria-label="'+labels[k]+hint+'" data-key="'+k+'"'+prompt+' maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="off">';
 }
 function storeInput(k){const el=$('in-'+k);if(el)el.value=values[k]||''}
-function number(k){return integer(values[k])}
+function number(k){
+ if(cross.includes(k)){
+  const s=clean(values[k]);
+  if(s.includes('x'))return coefficient(s,k==='ac'?2:1);
+ }
+ return integer(values[k]);
+}
+function xField(k){
+ const power=k==='ac'?2:1;
+ return '<label class="coefficient">'+input(k)+'<span aria-hidden="true">'+atom(1,power)+'</span></label>';
+}
+function tint(key){
+ if(!guided()||!colors)return '';
+ const tone={a:'violet',m:'teal',n:'amber',c:'rose',u:'violet',v:'violet',w:'teal',z:'teal'}[key];
+ return tone?' tone '+tone:'';
+}
+function targetKey(k){
+ if(placed[k])return placed[k];
+ if(k==='tl')return 'a';
+ if(k==='br')return 'c';
+ const other=placed[k==='tr'?'bl':'tr'];
+ return other?(other==='m'?'n':'m'):(k==='tr'?'m':'n');
+}
 function outside(){return [coefficient(values.u,1),number('v'),coefficient(values.w,1),number('z')]}
 function factors(){const [u,v,w,z]=outside();return [[u,v],[w,z]]}
 const tasks=[
  ['Factor out the greatest common factor.','Find the largest positive integer that divides all three coefficients. Divide each term by that number.'],
- ['Enter the product <var>ac</var> and the coefficient <var>b</var>.','In <span class="math"><var>ax</var>² + <var>bx</var> + <var>c</var> = 0</span>, multiply the leading coefficient by the constant. Enter the product at the top and the middle coefficient at the bottom. Include the signs.'],
- ['Find the two integers with this product and sum.','List factor pairs of the top number. Which pair adds to the bottom number? A negative product requires opposite signs.'],
+ ['Enter <var>ac</var> at the top and <var>b</var> at the bottom.','In <span class="math"><var>ax</var>² + <var>bx</var> + <var>c</var> = 0</span>, multiply the leading coefficient by the constant. Enter the product at the top and the middle coefficient at the bottom. Include the signs.'],
+ ['Enter two numbers that multiply to <span id="productGoal"></span> and add to <span id="sumGoal"></span>.','List factor pairs of the top number. Which pair adds to the bottom number? A negative product requires opposite signs.'],
  ['Place the four terms in the box.','Place the quadratic term in the upper left and the constant in the lower right. Split the middle term using the two integers in the X. Either order works.'],
  ['Factor each row and column.','Find the greatest common factor of each row and column. Place it along the outside, choosing signs so the products match. Multiply each row label by each column label to check the four inside terms. Include the variable and the correct sign.'],
- ['Apply the Zero Product Property.','If a product is zero, at least one factor equals zero. Write one binomial in each blank.'],
+ ['Set each factor equal to zero.','The Zero Product Property says that if two factors multiply to zero, at least one must be zero. Set each variable factor equal to zero to find both possibilities.'],
  ['Solve for <var>x</var>.','Isolate the variable in each equation. Subtract the constant, then divide by the coefficient of <var>x</var>. Use a fraction for a nonterminating decimal.']
 ];
 const first=()=>problem.g>1?0:1;
 const variables={u:1,v:0,w:1,z:0,tl:2,tr:1,bl:1,br:0};
 function source(key,html){
  const used=Object.values(placed).includes(key);
- return '<button type="button" class="signed'+(used?' used':selected===key?' chosen':'')+'" data-source="'+key+'" aria-pressed="'+(selected===key)+'" '+(used?'disabled':'')+'>'+html+'</button>';
+ return '<button type="button" class="signed'+tint(key)+(used?' used':selected===key?' chosen':'')+'" data-source="'+key+'" aria-pressed="'+(selected===key)+'" '+(used?'disabled':'')+'>'+html+'</button>';
 }
 function readTerm(src){return src==='a'?atom(problem.a,2):src==='c'?atom(problem.c):atom(number(src),1)}
 function displayProblem(){
@@ -188,13 +289,16 @@ function displayProblem(){
  for(const k of cross){
   const s=k==='ac'||k==='b'?1:2;
   let html='';
-  if(!guided()||step===s)html=input(k);
-  else if(step>s)html=placing&&s===2?source(k,atom(number(k))):'<span class="stored">'+atom(number(k))+'</span>';
+  if(!guided()||step===s)html=xField(k);
+  else if(step>s)html=placing&&s===2?source(k,atom(number(k),1)):'<span class="stored">'+atom(number(k),k==='ac'?2:1)+'</span>';
   $(k).innerHTML=html;storeInput(k);
  }
  for(const k of [...corners,...headers]){
   const isOuter=headers.includes(k),area=$(k);
   const live=!guided()||step===(isOuter?4:3);
+  for(const tone of ['violet','teal','amber','rose','tone'])area.classList.remove(tone);
+  const tintKey=isOuter&&[4,5].includes(step)?k:!isOuter&&step===3?targetKey(k):null;
+  if(tintKey&&tint(tintKey))for(const tone of tint(tintKey).trim().split(' '))area.classList.add(tone);
   area.classList.toggle('live',live);area.classList.toggle('done',!live&&step>(isOuter?4:3));
   let html='';
   if(!guided())html=input(k);
@@ -223,19 +327,77 @@ function fit(){
   eq.style.fontSize=size+'px';
  }
 }
+const aNumber=n=>String(n).replace('-','−');
+function readRoot(k){
+ if(!values[k+'frac'])return values[k];
+ const n=clean(values[k+'num']),d=clean(values[k+'den']);
+ return /^[+-]?\d{1,6}$/.test(n)&&/^[+-]?\d{1,6}$/.test(d)?n+'/'+d:'';
+}
+function rootKeys(k){return values[k+'frac']?[k+'num',k+'den']:[k]}
+function rootError(k){
+ if(values[k+'frac']&&number(k+'den')===0)return 'A denominator cannot be zero.';
+ if(values[k+'frac']&&!clean(values[k+'den']))return 'Fill in the bottom number of the fraction.';
+ if(!values[k+'frac']&&/\/[+-]?0+$/.test(clean(values[k])))return 'A denominator cannot be zero.';
+ return 'Check the sign and value of your answer. Use an exact fraction or decimal.';
+}
+function clearRoots(){
+ for(const k of Object.keys(values))if(/^r[12]/.test(k))delete values[k];
+ startRoute('answer');current=1;
+}
+function startRoute(nextRoute){
+ route=nextRoute;part=0;delete values.move;delete values.divisor;
+}
+function activePair(i=current){return binomial(values['f'+i])}
+function rootInput(i){
+ const k='r'+i,split=values[k+'frac'];
+ const field=split?'<span class="stack">'+input(k+'num')+'<span class="bar"></span>'+input(k+'den')+'</span>':input(k);
+ const icon='<span class="fraction" aria-hidden="true"><span>1</span><span>2</span></span>';
+ return '<span class="answerline"><span><var>x</var> =</span>'+field+
+  '<button type="button" class="fracbtn" aria-pressed="'+!!split+'" data-frac="'+k+'" aria-label="'+(split?'Switch to one box':'Use a fraction')+' for solution '+i+'">'+icon+(split?'One box':'Fraction')+'</button></span>';
+}
+function zeroStep(){
+ const fs=factors();
+ const btn=(pair,i)=>'<button class="factor'+tint(i?'w':'u')+'" type="button" data-factor="'+i+'" aria-label="Set factor '+(i+1)+' equal to zero">('+linear(...pair)+')</button>';
+ const line=(i)=>'<div class="pair zero'+tint(i?'w':'u')+'">'+input('f'+(i+1))+' = 0</div>';
+ return '<p class="center rule"><strong>Zero Product Property</strong> &nbsp;If a product is zero, at least one factor must be zero.</p>'+
+  '<div class="product eq result">'+(problem.g>1?problem.g:'')+fs.map(btn).join('')+' = 0</div>'+
+  '<p class="note center">Select each factor to place it below, or type the factors yourself.</p>'+
+  '<div class="equations">'+line(0)+'<span class="note">or</span>'+line(1)+'</div>';
+}
+function solvedLine(i){
+ const [u,v]=activePair(i);
+ return '<div class="past"><span class="note">Equation '+i+'</span><span class="math">'+linear(u,v)+' = 0</span><span class="math"><var>x</var> = '+rational(-v,u)+'</span><span class="tick" aria-label="Correct">✓</span></div>';
+}
+function solveStep(){
+ const [u,v]=activePair(),help=route==='help';
+ const product='<div class="eq result">'+(problem.g>1?problem.g:'')+factors().map(pair=>'('+linear(...pair)+')').join('')+' = 0</div>';
+ if(done)return product+solvedLine(1)+solvedLine(2);
+ const choice=(mode,label)=>'<button type="button" data-route="'+mode+'" aria-pressed="'+(route===mode)+'">'+label+'</button>';
+ let out=product+(current===2?solvedLine(1):'')+
+  '<div class="solve"><div class="center eq main-equation">'+linear(u,v)+' = 0</div>'+
+  '<div class="choices" role="group" aria-label="How would you like to solve this equation?">'+choice('help','Solve with Help')+choice('answer','Enter Answer')+'</div>';
+ if(help){
+  if(part===0)return out+'<p>What number should you add to <strong>both sides</strong> to cancel <span class="math">'+atom(v)+'</span>?</p>'+
+   '<label class="pair">Add '+input('move')+' to both sides.</label></div>';
+  const opposite=v>0?'Subtract '+v+' from':'Add '+Math.abs(v)+' to';
+  out+='<p class="note">'+opposite+' both sides.</p><div class="eq result">'+atom(u,1)+' = '+atom(-v)+'</div>';
+  if(part===1)return out+'<p>What should you divide both sides by to get <var>x</var> alone?</p>'+
+   '<label class="pair">Divide by '+input('divisor')+'</label></div>';
+  if(u!==1)out+='<p class="note">Divide both sides by <span class="math">'+atom(u)+'</span>.</p>'+
+   '<div class="eq result"><span class="fraction"><span>'+atom(u,1)+'</span><span>'+atom(u)+'</span></span> = <span class="fraction"><span>'+atom(-v)+'</span><span>'+atom(u)+'</span></span></div>';
+ }
+ return out+'<div class="pair final">'+rootInput(current)+'</div></div>';
+}
+
 function equations(){
  const lines=(a,b)=>'<div class="equations"><div class="pair">'+a+'</div><div class="pair">'+b+'</div></div>';
- const answers=lines('<var>x</var> = '+input('r1'),'<var>x</var> = '+input('r2'));
+ const answers=lines(rootInput(1),rootInput(2));
  if(!guided())return (done?'':'<p class="note">Use the X and box for scratch work if needed. Only the two solutions are checked.</p>')+answers;
  if(step===0)return '<div class="equations"><div class="pair">GCF = '+input('g')+'</div><div class="pair long">'+input('reduced')+' = 0</div></div><p class="note">Enter the GCF and the remaining trinomial. Type x^2 for x².</p>';
- if(step===3)return '<p class="note">Click a highlighted term or a number in the X, then click its place in the box.</p>';
+ if(step<=2)return '<p class="note center">The variables are already in the X. Type only the numbers, including any minus signs.</p>';
+ if(step===3)return '<p class="note center">Select a term, then its box. '+(colors?'Match the colors. ':'')+'The two middle terms can go in either order.</p>';
  if(step<5)return '';
- const [[u,v],[w,z]]=factors();
- const product='<div class="eq result">'+(problem.g>1?problem.g:'')+'('+linear(u,v)+')('+linear(w,z)+') = 0</div>';
- if(step===5)return product+lines(input('f1')+' = 0',input('f2')+' = 0');
- const f=binomial(values.f1),h=binomial(values.f2);
- const equations='<div class="eq result">'+linear(...f)+' = 0 &nbsp; or &nbsp; '+linear(...h)+' = 0</div>';
- return product+equations+(done?'<div class="eq result"><var>x</var> = '+rational(-f[1],f[0])+' &nbsp; or &nbsp; <var>x</var> = '+rational(-h[1],h[0])+'</div>':answers);
+ return step===5?zeroStep():solveStep();
 }
 function feedback(msg='',kind=''){ $('feedback').className=kind;$('feedback').textContent=msg }
 function draw(message='',focus=false){
@@ -243,24 +405,32 @@ function draw(message='',focus=false){
  for(const k of modes.slice(1)){ $(k).classList.toggle('active',mode===k);$(k).setAttribute('aria-pressed',mode===k);$(k).hidden=!!locked&&k!==locked;$(k).disabled=!!locked }
  $('stage').textContent=done?'Correct':guided()?'Step '+(step-first()+1)+' of '+(7-first()):'Independent practice';
  $('task').innerHTML=done?'Problem complete':guided()?tasks[step][0]:'Solve for <var>x</var> by factoring.';
+ if(step===2){$('productGoal').textContent=aNumber(problem.a*problem.c);$('sumGoal').textContent=aNumber(problem.b)}
+ const solving=guided()&&step===6;
+ if(solving&&!done)$('task').innerHTML='Solve for <var>x</var> in equation '+current+' of 2.';
+ $('review').hidden=!solving;
+ $('worksheet').hidden=solving&&!showBox;
+ $('reduction').hidden=solving&&!showBox;
+ $('review').textContent=showBox?'Hide X and box':'Show X and box';
+ $('review').setAttribute('aria-expanded',String(showBox));
  $('hint').hidden=!guided()||done;$('tip').hidden=true;$('hint').setAttribute('aria-expanded','false');
  $('check').hidden=done||guided()&&step===3;
- $('check').textContent=step===6||!guided()?'Check solutions':'Check step';
+ $('check').textContent=!guided()?'Check solutions':solving&&(route==='answer'||part===2)?'Check answer':'Check step';
  $('prev').hidden=!guided()||done||step===first();
  $('new').classList.toggle('primary',done);
  displayProblem();$('work').innerHTML=equations();
- for(const k of ['g','reduced','f1','f2','r1','r2'])storeInput(k);
- if(done)document.querySelectorAll('input').forEach(el=>el.disabled=true);
+ for(const k of ['g','reduced','f1','f2','r1','r2','r1num','r1den','r2num','r2den','move','divisor'])storeInput(k);
+ if(done)document.querySelectorAll('input,[data-frac]').forEach(el=>el.disabled=true);
  feedback(message,message?'good':'');
  if(focus){
-  const next=done?$('new'):!guided()?$('in-r1'):step===3?$('task'):document.querySelector('input');
+  const next=done?$('new'):!guided()?$('in-r1')||$('in-r1num'):step===3?$('task'):step===6?$('work').querySelector('input'):document.querySelector('input');
   const active=next||$('task');
   active.focus({preventScroll:true});
   if(active.scrollIntoView)active.scrollIntoView({block:'nearest'});
  }
 }
 function reset(p,unseen=false){
- problem=p;if(unseen)credited=false;
+ problem=p;if(unseen)credited=false;current=1;route='answer';part=0;showBox=false;
  step=guided()?first():6;values={};placed={};selected=null;done=false;draw();
 }
 function wrong(msg,...keys){
@@ -284,9 +454,30 @@ function check(){
    if(Math.abs(den)>a||Math.abs(num)>Math.abs(c))return null;
    return a*num*num+b*num*den+c*den*den===0?num/den:null;
   };
-  const l=validRoot(values.r1),r=validRoot(values.r2),repeat=b*b===4*a*c;
-  if(l===null||r===null){const bad=['r1','r2'].filter(k=>validRoot(values[k])===null);return wrong('Check the highlighted solution'+(bad.length>1?'s':'')+'. Use exact values.',...bad)}
-  if(l===r&&!repeat)return wrong('Find the other solution.','r2');
+  if(guided()){
+   const [u,v]=activePair();
+   if(route==='help'&&part===0){
+    if(number('move')!==-v)return wrong('Use the opposite of '+aNumber(v)+' so the constant becomes zero.','move');
+    part=u===1?2:1;return draw(u===1?'The coefficient is 1. Read the value of x.':'Correct. Now undo the multiplication.',true);
+   }
+   if(route==='help'&&part===1){
+    if(number('divisor')!==u)return wrong('Divide by the coefficient of x, including its sign.','divisor');
+    part=2;return draw('Correct. Write the result as an integer or fraction.',true);
+   }
+   const key='r'+current,answer=validRoot(readRoot(key));
+   if(answer===null||answer!==-v/u){
+    if(answer!==null)return wrong('That value solves the other equation. Check the equation shown here.',...rootKeys(key));
+    return wrong(rootError(key),...rootKeys(key));
+   }
+   if(current===1){current=2;startRoute('answer');return draw('First solution correct. Now solve the second equation.',true)}
+  }else{
+  const l=validRoot(readRoot('r1')),r=validRoot(readRoot('r2')),repeat=b*b===4*a*c;
+  if(l===null||r===null){
+   const bad=['r1','r2'].filter(k=>validRoot(readRoot(k))===null);
+   return wrong(rootError(bad[0]),...bad.flatMap(rootKeys))
+  }
+  if(l===r&&!repeat)return wrong('Find the other solution.',...rootKeys('r2'));
+  }
   done=true;
   if(!credited){solved++;credited=true;record()}
   draw('Correct! Both solutions satisfy the equation.',true);return;
@@ -318,7 +509,7 @@ function check(){
  if(step===5){
   const fs=factors();
   if(!pairOK(values.f1,values.f2,(s,i)=>{const f=binomial(s);return f&&f[0]===fs[i][0]&&f[1]===fs[i][1]}))return wrong('Enter each binomial factor once, including its sign.','f1','f2');
-  next('Correct. Solve the two linear equations.');
+  current=1;startRoute('answer');showBox=false;next('Correct. Solve each equation separately.');
  }
 }
 $('exercise').onsubmit=e=>{e.preventDefault();check()};
@@ -332,7 +523,13 @@ $('exercise').onkeydown=e=>{
 $('exercise').oninput=e=>{
  const el=e.target,k=el.dataset.key;if(!k)return;
  const at=el.selectionStart,format=s=>s.replace(/\^2/g,'²').replace(/-/g,'−');
- const text=el.value,formatted=format(text);
+ const text=el.value;
+ let formatted=format(text);
+ if(cross.includes(k)&&/x/i.test(formatted)){
+  const raw=clean(formatted);
+  if(/^[-+]?x(?:\^2)?$/.test(raw))formatted=raw.startsWith('-')?'−1':'1';
+  else formatted=formatted.replace(/[xX]²?/g,'');
+ }
  if(text!==formatted){el.value=formatted;const next=format(text.slice(0,at)).length;el.setSelectionRange(next,next)}
  values[k]=el.value;el.removeAttribute('aria-invalid');feedback();
 };
@@ -348,7 +545,7 @@ $('worksheet').onclick=e=>{
  if(!dst)return;
  const k=dst.dataset.place;
  if(placed[k]){delete placed[k];selected=null;displayProblem();feedback('Term removed.');return}
- if(!selected){feedback('Select a term or an integer in the X first.');return}
+ if(!selected){feedback('Select a term in the equation or the X first.');return}
  const ok=k==='tl'?selected==='a':k==='br'?selected==='c':['m','n'].includes(selected);
  if(!ok){dst.classList.add('wrong');setTimeout(()=>dst.classList.remove('wrong'),650);return feedback('Try another space. Check the degree of the term.','bad')}
  placed[k]=selected;selected=null;
@@ -361,12 +558,69 @@ $('hint').onclick=()=>{
  $('tip').innerHTML=tasks[step][1];
  if(step===2&&problem.a*problem.c>0)$('tip').innerHTML='List factor pairs of the top number. A positive product means the two signs match. Use the bottom number to decide which sign.';
  if(step===4)$('tip').innerHTML+=' For example, the two outside terms touching the upper left corner must multiply to '+atom(problem.a,2)+'.';
- if(step===6&&problem.b**2===4*problem.a*problem.c)$('tip').innerHTML+=' This solution occurs twice. Enter it in both spaces.';
+ if(step===6){
+  const [u,v]=activePair();
+  $('tip').innerHTML=route==='answer'?'Use Solve with Help to undo one operation at a time. You can enter a fraction with the Fraction button.':part===0?'Find the number that adds to '+atom(v)+' to make zero.':part===1?'What number is multiplying <var>x</var>? Divide both sides by that number.':'Write the value on the right. Two negative signs make a positive quotient.';
+ }
+ if(step===6&&problem.b**2===4*problem.a*problem.c)$('tip').innerHTML+=' Both equations have the same solution.';
 };
+$('review').onclick=()=>{
+ showBox=!showBox;
+ $('worksheet').hidden=$('reduction').hidden=!showBox;
+ $('review').textContent=showBox?'Hide X and box':'Show X and box';
+ $('review').setAttribute('aria-expanded',String(showBox));
+ if(showBox)fit();
+};
+function switchFraction(k){
+ const split=!!values[k+'frac'];
+ if(split){
+  const n=values[k+'num']||'',d=values[k+'den']||'';
+  values[k]=n+(d?'/'+d:'');
+ }else{
+  const raw=String(values[k]||'').replace(/^\s*x\s*=\s*/i,'').trim();
+  const pieces=raw.split('/');
+  values[k+'num']=pieces[0];
+  values[k+'den']=pieces.slice(1).join('/');
+ }
+ values[k+'frac']=!split;
+ draw();
+ const focus=split?k:values[k+'num']?k+'den':k+'num';
+ $('in-'+focus).focus();
+}
+$('work').onclick=e=>{
+ const btn=e.target.closest('button');
+ if(!btn||done)return;
+ const d=btn.dataset;
+ if(d.frac){switchFraction(d.frac);return}
+ if(d.route&&step===6&&guided()){
+  if(route!==d.route)startRoute(d.route);
+  draw('',true);return;
+ }
+ if(d.factor!==undefined&&step===5){
+  const i=Number(d.factor),fs=factors(),[u,v]=fs[i];
+  let k=i===0?'f1':'f2',other=i===0?'f2':'f1';
+  const isPair=(key,pair)=>{const entry=binomial(values[key]);return entry&&entry[0]===pair[0]&&entry[1]===pair[1]};
+  if(isPair(k,fs[1-i])&&!isPair(k,fs[i]))k=other;
+  else if(isPair(other,fs[i])&&!isPair(k,fs[i])&&!isPair(other,fs[1-i]))k=other;
+  values[k]=(u===1?'':u===-1?'−':aNumber(u))+'x'+sign(v)+Math.abs(v);
+  storeInput(k);
+  for(const key of ['f1','f2'])$('in-'+key).removeAttribute('aria-invalid');
+  feedback();
+  if(values.f1&&values.f2)$('check').focus();
+ }
+};
+
 $('reset').onclick=()=>reset(problem);
 $('new').onclick=()=>reset(randomProblem(),true);
 $('prev').onclick=()=>{
  if(step<=first()||done)return;
+ if(step===6){
+  if(route==='help'&&part>0){part=part===2&&activePair()[0]===1?0:part-1;return draw('',true)}
+  if(current===2){current=1;startRoute('answer');return draw('',true)}
+  clearRoots();showBox=false;
+ }
+ if(step===5){delete values.f1;delete values.f2}
+
  step--;selected=null;
  if(step===3){placed={};for(const k of [...headers,'f1','f2','r1','r2'])delete values[k]}
  draw('',true);
