@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solving Quadratics by Factoring | Mathematics Practice</title>
+<style>
+:root{--ink:#17243b;--muted:#506079;--line:#cfd9e7;--blue:#293fa1;--accent:#20439a;--green:#156449;--math:"Times New Roman",Times,"Liberation Serif",serif;--ui:"Trebuchet MS",Arial,sans-serif}
+*{box-sizing:border-box}body{background:#f1f5fb;color:var(--ink);margin:0;font:16px/1.45 var(--ui)}
+main{width:min(100%,814px);margin:auto;padding:24px 18px 42px}h1,h2,p{margin:0}
+.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold;color:var(--blue)}
+h1{font-size:clamp(24px,4.5vw,34px);letter-spacing:-.03em;line-height:1.15;margin:6px 0 18px}
+a{color:var(--blue);display:inline-block;margin-bottom:14px}
+section{background:white;border:1px solid #d4dfed;border-radius:18px;padding:22px 26px 14px;box-shadow:0 6px 20px #203b7509}
+button,input,select{font:inherit;color:inherit}button,select{border-radius:9px;border:1px solid #b9c7dc;background:white;cursor:pointer;padding:9px 14px;font-weight:bold;min-height:44px}
+button:enabled:hover{background:#edf3ff}button.active,button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button.primary:enabled:hover,button.active:enabled:hover{background:#1a3082}
+:focus-visible{outline:3px solid #6587f1;outline-offset:2px}button:disabled{cursor:default}
+[hidden]{display:none!important}header,nav,.row,footer,.prompt,.equations,.pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.prompt{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #e0e6f2}
+#count,.note,summary{font-size:14px;color:var(--muted)}#count{font-weight:bold}
+#stage{font-size:13px;font-weight:bold;color:var(--blue);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.prompt{padding:16px 0 8px;align-items:center}.prompt>div{flex:1;min-width:0}
+h2{font-size:20px;line-height:1.28;letter-spacing:-.01em}h2:focus{outline:0}
+#hint{display:inline-flex;gap:6px;align-items:center;color:var(--blue);border-color:#c7d3f1;padding:7px 12px}
+#tip{padding:10px 14px;background:#fff7db;border-left:4px solid #eab639;color:#554013;border-radius:5px;margin:4px 0 10px}
+.math,var,.eq,input,.signed,.stored,.label,.pair{font-family:var(--math);font-weight:normal}var{font-style:italic}.math{font-size:1.19rem}
+#worksheet{display:grid;grid-template-columns:36% 32% 32%;grid-template-rows:repeat(4,1fr);width:min(100%,650px);height:clamp(282px,48vw,350px);margin:10px auto 20px;isolation:isolate}
+#cross{grid-area:1/1/3/2;position:relative;margin:0 9px 9px 0}
+#cross svg{width:100%;height:100%;display:block;position:absolute;inset:0;pointer-events:none}
+.xslot{position:absolute;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:32%;height:29%}
+.top{top:0;left:34%}.bottom{bottom:0;left:34%}.left{left:0;top:35.5%}.right{right:0;top:35.5%}
+.label{font-style:italic;font-size:20px;color:#5a6680}
+#equation{grid-area:1/2/2/4;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;font-size:clamp(1.7rem,6vw,2.65rem);color:var(--ink)}
+.eq{line-height:1.25;text-align:center}#equation>.sym{margin:0 .14em}.cell{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;border:1px solid #243349;background:#fff}
+.cell.outer{background:#f5f8fd;color:#1f3866}.north{border-top-width:2px}.west{border-left-width:2px}.south{border-bottom-width:2px}.east{border-right-width:2px}
+.cell.live{background:#f1f5ff}.cell.done{background:#f6fbf9}
+input{width:100%;max-width:7em;min-width:0;min-height:44px;text-align:center;border:1.5px solid #7995d4;background:white;border-radius:7px;padding:4px 2px;font-size:1.19rem}
+input:focus{border-color:#3659bd;outline:2px solid #b4c9ff;outline-offset:1px}input[aria-invalid=true],button.wrong{background:#ffe4e5;border-color:#c4474e}
+input::placeholder{color:#586e94;font-style:italic;opacity:.95}.cell input{width:86%;max-width:5.5em}.xslot input{font-size:clamp(16px,3vw,1.19rem);padding:1px;max-width:3.1em;min-height:38px}
+.stored{font-size:1.19rem;color:#111}.xslot .stored{font-size:clamp(16px,3vw,1.19rem)}
+.signed{background:#edf3ff;border:1px solid #aabfea;color:#143d8c;font-size:inherit;flex-shrink:0;padding:0 .09em;line-height:1.18;min-height:40px;border-radius:6px;white-space:nowrap}
+.signed.chosen{background:#dce8ff;box-shadow:0 0 0 2px #3659bd}.signed.used{background:#e1f5e7;color:#135336;border-color:transparent}
+.xslot .signed{font-size:clamp(16px,3vw,1.19rem);width:100%;padding:0}
+.target{width:100%;height:100%;border:0;border-radius:0;color:#3c5ca3;font-size:22px;background:transparent}
+.target:enabled:hover{background:#deebff}.target.filled{color:var(--ink);background:#e4f7e9}
+#work{margin:0 auto;max-width:660px}#work:empty,#reduction:empty{display:none}
+#reduction{font-size:18px;color:var(--muted);margin:6px auto 0;text-align:center}
+.equations{justify-content:center;gap:16px;margin:12px 0;line-height:1.4}.pair{flex-wrap:nowrap;justify-content:center;gap:6px;font-size:1.19rem}
+.pair input{width:5em}.pair.long input{width:8.6em}.result{font-size:clamp(1.19rem,4vw,1.65rem);text-align:center;margin:8px 0}
+#feedback{min-height:26px;color:var(--muted);margin:10px 0;font-weight:bold}#feedback.bad{color:#9a2734}#feedback.good{color:var(--green)}
+footer{border-top:1px solid #dee6f2;padding-top:14px}.quiet{border:0;color:#405678;background:transparent;padding-inline:6px}
+details{margin:16px 0 4px}summary{cursor:pointer;font-weight:bold}details p{margin-top:8px}
+#example{padding:13px 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#example label{font-weight:bold;font-size:14px}#example select{min-height:40px;padding:7px;font-size:14px}
+@media(max-width:600px){
+main{padding:14px 8px}section{padding:14px 10px 12px;border-radius:12px}header{padding-bottom:10px}button{font-size:14px;padding:8px 10px}
+h2{font-size:17px}#count{font-size:13px}nav{gap:4px}nav button{font-size:13px;padding:6px 8px}.prompt{padding-top:10px}#stage{font-size:11px}
+#worksheet{height:264px;grid-template-columns:39% 30.5% 30.5%;margin:8px auto 14px}
+#cross{margin:0 4px 5px 0}.xslot input{min-height:36px;letter-spacing:-.02em}.xslot{width:33%}.xslot.top,.xslot.bottom{left:33.5%}
+.cell input{width:92%}.pair input{width:4.2em}.equations{gap:12px}
+#hint{padding:6px 8px}#feedback,.note,#tip{font-size:14px}.signed{min-height:36px}footer{gap:5px}footer .row{gap:5px}.quiet{padding-inline:3px}}
+@media(max-width:360px){.xslot input,.xslot .stored,.xslot .signed{font-size:15px}#worksheet{height:244px}#hint svg{display:none}.pair input{width:3.7em}}
+.fraction{display:inline-grid;vertical-align:middle;font-size:.82em;line-height:1.1;text-align:center}
+.fraction span:first-child{border-bottom:1.5px solid currentColor;padding:0 .14em .06em}
+#equation>span{flex-shrink:0}
+@media(max-width:390px){.xslot input{padding-inline:0;letter-spacing:-.05em}}
+</style></head><body><main>
+<a id="back" hidden>← Return to assigned practice</a>
+<div class="brand">Mathematics Practice</div>
+<h1>Solving Quadratics by Factoring</h1>
+<section aria-label="Factoring practice">
+<header><nav aria-label="Practice mode"><button id="guided" aria-pressed="true">Guided Practice</button><button id="independent" aria-pressed="false">Independent Practice</button></nav><span id="count">0 solved this session</span></header>
+<form id="exercise" autocomplete="off" novalidate>
+<div class="prompt"><div><p id="stage"></p><h2 tabindex="-1" id="task"></h2></div>
+<button id="hint" type="button" aria-controls="tip" aria-expanded="false"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 20h4M11 23h2"/></svg>Hint</button></div>
+<p id="tip" hidden role="status"></p>
+<div id="reduction"></div>
+<div id="worksheet">
+<div id="cross" role="group" aria-label="Product and sum diagram">
+<svg viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M42 18L158 142 M42 142L158 18" fill="none" stroke="#162538" stroke-width="2.3" vector-effect="non-scaling-stroke"/></svg>
+<div class="top xslot" id="ac"></div><div class="bottom xslot" id="b"></div><div class="left xslot" id="m"></div><div class="right xslot" id="n"></div>
+</div>
+<div class="eq" id="equation"></div>
+<div class="cell outer north west" style="grid-area:2/2" id="u"></div><div class="cell outer north east" style="grid-area:2/3" id="v"></div>
+<div class="cell outer north west" style="grid-area:3/1" id="w"></div><div class="cell" style="grid-area:3/2" id="tl"></div><div class="cell east" style="grid-area:3/3" id="tr"></div>
+<div class="cell outer west south" style="grid-area:4/1" id="z"></div><div class="cell south" style="grid-area:4/2" id="bl"></div><div class="cell east south" style="grid-area:4/3" id="br"></div>
+</div>
+<div id="work"></div><p role="status" id="feedback"></p>
+<footer><div class="row"><button id="check" class="primary" type="submit">Check step</button><button id="prev" type="button">Back</button><button id="reset" type="button" class="quiet">Start over</button></div><button id="new" type="button">New problem</button></footer>
+</form>
+<details><summary>How do I type my answers?</summary><p class="note">Use <b>x</b> for the variable and <b>x^2</b> for its square. Type a negative sign with a negative term. Enter a binomial like <b>2x-5</b> and a fraction like <b>-3/4</b>. For a repeated solution, enter it in both spaces.</p></details>
+</section>
+<div id="example" hidden><label for="kind">New problems</label><select id="kind"><option value="mixed">Mixed trinomials</option><option value="unit">Leading coefficient of 1</option><option value="nonunit">Leading coefficient above 1</option><option value="gcf">Factor out a GCF first</option></select><button id="sample">Worksheet example</button></div>
+</main>
+<script src="../../analytics.js?v=8.1"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
+const modes=['choice','guided','independent'], types=['unit','nonunit','gcf'];
+const limit=(n,d,lo,hi)=>Number.isInteger(+n)&&+n>=lo&&+n<=hi?+n:d;
+const allowed=(q.get('types')||'').split(',').filter(t=>types.includes(t));
+const config={types:allowed.length?allowed:types.slice(),maxA:limit(q.get('maxA'),6,2,12),cap:limit(q.get('cap'),120,12,120),sign:['positive','negative'].includes(q.get('sign'))?q.get('sign'):'random'};
+const locked=modes.slice(1).includes(q.get('mode'))?q.get('mode'):null;
+const guided=()=>mode==='guided';
+let mode=locked||'guided',problem,step,values={},placed={},selected=null,done=false,solved=0,credited=false;
+const pick=list=>list[Math.floor(Math.random()*list.length)];
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+const sign=n=>n<0?'−':'+';
+function atom(n,p=0,force=false){
+ const k=Math.abs(n),x=p?'<var>x</var>'+(p===2?'²':''):'';
+ return (n<0?'−':force?'+':'')+(k===1&&p?'':k)+x;
+}
+function poly({a,b,c},g=1){
+ return atom(a*g,2)+' <span class="sym">'+sign(b)+'</span> '+atom(Math.abs(b*g),1)+' <span class="sym">'+sign(c)+'</span> '+Math.abs(c*g)+' = 0';
+}
+function linear(u,v){return atom(u,1)+' '+sign(v)+' '+Math.abs(v)}
+function rational(n,d){
+ const g=gcd(n,d),num=n*Math.sign(d)/g,den=Math.abs(d/g);
+ if(den===1)return atom(num);
+ return (num<0?'−':'')+'<span class="fraction" aria-label="'+Math.abs(num)+' over '+den+'"><span>'+Math.abs(num)+'</span><span>'+den+'</span></span>';
+}
+function clean(s){return String(s??'').toLowerCase().replace(/[−–]/g,'-').replace(/\s/g,'').replace(/²/g,'^2')}
+function integer(s){s=clean(s);return /^[+-]?\d{1,6}$/.test(s)?Number(s):NaN}
+function coefficient(s,p){
+ s=clean(s);
+ if(!p)return integer(s);
+ if(s.startsWith('*')||/^[+-]\*/.test(s))return NaN;
+ const m=s.match(p===1?/^([+-]?)(\d{0,5})\*?x$/:/^([+-]?)(\d{0,5})\*?x\^2$/);
+ return m?(m[1]==='-'?-1:1)*Number(m[2]||1):NaN;
+}
+function binomial(s){
+ const m=clean(s).replace(/^\(([^()]+)\)$/,'$1').match(/^([+-]?\d*\*?x)([+-]\d+)$/);
+ return m?[coefficient(m[1],1),integer(m[2])]:null;
+}
+function pairOK(x,y,test){return (test(x,0)&&test(y,1))||(test(y,0)&&test(x,1))}
+// Build primitive integer binomials so their product has no hidden common factor.
+function bank(opts){
+ const out={unit:[],nonunit:[],gcf:[]}, seen=new Set();
+ for(let u=1;u<=opts.maxA;u++)for(let w=1;u*w<=opts.maxA;w++)
+ for(let v=-12;v<=12;v++)for(let z=-12;z<=12;z++){
+  if(!v||!z||gcd(u,v)!==1||gcd(w,z)!==1)continue;
+  const a=u*w,b=u*z+w*v,c=v*z,key=[a,b,c].join(',');
+  if(!b||Math.abs(b)>40||Math.abs(a*c)>opts.cap||seen.has(key))continue;
+  if(opts.sign==='positive'&&b<0||opts.sign==='negative'&&b>0)continue;
+  seen.add(key);const candidate={a,b,c,g:1};
+  out[a===1?'unit':'nonunit'].push(candidate);
+  if(a<=6&&Math.abs(b)<=24&&Math.abs(c)<=40)out.gcf.push(candidate);
+ }
+ return out;
+}
+const pool=bank(config);
+function randomProblem(){
+ const type=pick(config.types);let p;
+ do{p={...pick(pool[type]),g:type==='gcf'?pick([2,3,4,5,6]):1}}while(problem&&pool[type].length>1&&['a','b','c','g'].every(k=>p[k]===problem[k]));
+ return p;
+}
+const sample={a:3,b:-20,c:12,g:1};
+const labels={ac:'Top of X, product ac',b:'Bottom of X, coefficient b',m:'Left integer',n:'Right integer',u:'First column factor',v:'Second column factor',w:'First row factor',z:'Second row factor',tl:'Upper left term',tr:'Upper right term',bl:'Lower left term',br:'Lower right term',g:'Greatest common factor',reduced:'Reduced trinomial',f1:'First factor',f2:'Second factor',r1:'First solution',r2:'Second solution'};
+const corners=['tl','tr','bl','br'],headers=['u','v','w','z'],cross=['ac','b','m','n'];
+function input(k){
+ const prompt=guided()&&(k==='ac'||k==='b')?' placeholder="'+k+'"':'';
+ return '<input id="in-'+k+'" aria-label="'+labels[k]+'" data-key="'+k+'"'+prompt+' maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="off">';
+}
+function storeInput(k){const el=$('in-'+k);if(el)el.value=values[k]||''}
+function number(k){return integer(values[k])}
+function outside(){return [coefficient(values.u,1),number('v'),coefficient(values.w,1),number('z')]}
+function factors(){const [u,v,w,z]=outside();return [[u,v],[w,z]]}
+const tasks=[
+ ['Factor out the greatest common factor.','Find the largest positive integer that divides all three coefficients. Divide each term by that number.'],
+ ['Enter the product <var>ac</var> and the coefficient <var>b</var>.','In <span class="math"><var>ax</var>² + <var>bx</var> + <var>c</var> = 0</span>, multiply the leading coefficient by the constant. Enter the product at the top and the middle coefficient at the bottom. Include the signs.'],
+ ['Find the two integers with this product and sum.','List factor pairs of the top number. Which pair adds to the bottom number? A negative product requires opposite signs.'],
+ ['Place the four terms in the box.','Place the quadratic term in the upper left and the constant in the lower right. Split the middle term using the two integers in the X. Either order works.'],
+ ['Factor each row and column.','Find the greatest common factor of each row and column. Place it along the outside, choosing signs so the products match. Multiply each row label by each column label to check the four inside terms. Include the variable and the correct sign.'],
+ ['Apply the Zero Product Property.','If a product is zero, at least one factor equals zero. Write one binomial in each blank.'],
+ ['Solve for <var>x</var>.','Isolate the variable in each equation. Subtract the constant, then divide by the coefficient of <var>x</var>. Use a fraction for a nonterminating decimal.']
+];
+const first=()=>problem.g>1?0:1;
+const variables={u:1,v:0,w:1,z:0,tl:2,tr:1,bl:1,br:0};
+function source(key,html){
+ const used=Object.values(placed).includes(key);
+ return '<button type="button" class="signed'+(used?' used':selected===key?' chosen':'')+'" data-source="'+key+'" aria-pressed="'+(selected===key)+'" '+(used?'disabled':'')+'>'+html+'</button>';
+}
+function readTerm(src){return src==='a'?atom(problem.a,2):src==='c'?atom(problem.c):atom(number(src),1)}
+function displayProblem(){
+ const {a,b,c,g}=problem;
+ const placing=guided()&&step===3;
+ $('equation').innerHTML=placing?source('a',atom(a,2))+'<span class="sym">'+atom(b,1,true)+'</span>'+source('c',atom(c,0,true))+'<span class="sym">= 0</span>':'<span>'+poly(problem,step===0||!guided()?g:1)+'</span>';
+ $('reduction').innerHTML=guided()&&g>1&&step>0?'<span class="math">'+poly(problem,g)+' &nbsp; ÷ '+g+'</span> on both sides':'';
+ for(const k of cross){
+  const s=k==='ac'||k==='b'?1:2;
+  let html='';
+  if(!guided()||step===s)html=input(k);
+  else if(step>s)html=placing&&s===2?source(k,atom(number(k))):'<span class="stored">'+atom(number(k))+'</span>';
+  $(k).innerHTML=html;storeInput(k);
+ }
+ for(const k of [...corners,...headers]){
+  const isOuter=headers.includes(k),area=$(k);
+  const live=!guided()||step===(isOuter?4:3);
+  area.classList.toggle('live',live);area.classList.toggle('done',!live&&step>(isOuter?4:3));
+  let html='';
+  if(!guided())html=input(k);
+  else if(!isOuter&&step===3){
+   html='<button type="button" data-place="'+k+'" class="target'+(placed[k]?' filled':'')+'" aria-label="'+labels[k]+(placed[k]?', remove term':', place term')+'">'+(placed[k]?'<span class="stored">'+readTerm(placed[k])+'</span>':'<span aria-hidden="true">+</span>')+'</button>';
+  }else if(!isOuter&&step>3)html='<span class="stored">'+readTerm(placed[k])+'</span>';
+  else if(isOuter&&step===4)html=input(k);
+  else if(isOuter&&step>4)html='<span class="stored">'+atom(coefficient(values[k],variables[k]),variables[k])+'</span>';
+  area.innerHTML=html;storeInput(k);
+ }
+ fit();
+}
+function fit(){
+ const eq=$('equation');eq.style.fontSize='';
+ if(!eq.clientWidth)return;
+ let size=parseFloat(getComputedStyle(eq).fontSize);
+ const contentWidth=()=>Array.from(eq.children).reduce((width,child)=>{
+  const css=getComputedStyle(child);
+  return width+child.getBoundingClientRect().width+parseFloat(css.marginLeft)+parseFloat(css.marginRight);
+ },0);
+ const available=eq.clientWidth-4;
+ for(let i=0;i<4&&size>13;i++){
+  const width=contentWidth();
+  if(width<=available)break;
+  size=Math.max(13,Math.floor(size*available/width*10)/10);
+  eq.style.fontSize=size+'px';
+ }
+}
+function equations(){
+ const lines=(a,b)=>'<div class="equations"><div class="pair">'+a+'</div><div class="pair">'+b+'</div></div>';
+ const answers=lines('<var>x</var> = '+input('r1'),'<var>x</var> = '+input('r2'));
+ if(!guided())return (done?'':'<p class="note">Use the X and box for scratch work if needed. Only the two solutions are checked.</p>')+answers;
+ if(step===0)return '<div class="equations"><div class="pair">GCF = '+input('g')+'</div><div class="pair long">'+input('reduced')+' = 0</div></div><p class="note">Enter the GCF and the remaining trinomial. Type x^2 for x².</p>';
+ if(step===3)return '<p class="note">Click a highlighted term or a number in the X, then click its place in the box.</p>';
+ if(step<5)return '';
+ const [[u,v],[w,z]]=factors();
+ const product='<div class="eq result">'+(problem.g>1?problem.g:'')+'('+linear(u,v)+')('+linear(w,z)+') = 0</div>';
+ if(step===5)return product+lines(input('f1')+' = 0',input('f2')+' = 0');
+ const f=binomial(values.f1),h=binomial(values.f2);
+ const equations='<div class="eq result">'+linear(...f)+' = 0 &nbsp; or &nbsp; '+linear(...h)+' = 0</div>';
+ return product+equations+(done?'<div class="eq result"><var>x</var> = '+rational(-f[1],f[0])+' &nbsp; or &nbsp; <var>x</var> = '+rational(-h[1],h[0])+'</div>':answers);
+}
+function feedback(msg='',kind=''){ $('feedback').className=kind;$('feedback').textContent=msg }
+function draw(message='',focus=false){
+ $('count').textContent=solved+' solved this session';
+ for(const k of modes.slice(1)){ $(k).classList.toggle('active',mode===k);$(k).setAttribute('aria-pressed',mode===k);$(k).hidden=!!locked&&k!==locked;$(k).disabled=!!locked }
+ $('stage').textContent=done?'Correct':guided()?'Step '+(step-first()+1)+' of '+(7-first()):'Independent practice';
+ $('task').innerHTML=done?'Problem complete':guided()?tasks[step][0]:'Solve for <var>x</var> by factoring.';
+ $('hint').hidden=!guided()||done;$('tip').hidden=true;$('hint').setAttribute('aria-expanded','false');
+ $('check').hidden=done||guided()&&step===3;
+ $('check').textContent=step===6||!guided()?'Check solutions':'Check step';
+ $('prev').hidden=!guided()||done||step===first();
+ $('new').classList.toggle('primary',done);
+ displayProblem();$('work').innerHTML=equations();
+ for(const k of ['g','reduced','f1','f2','r1','r2'])storeInput(k);
+ if(done)document.querySelectorAll('input').forEach(el=>el.disabled=true);
+ feedback(message,message?'good':'');
+ if(focus){
+  const next=done?$('new'):!guided()?$('in-r1'):step===3?$('task'):document.querySelector('input');
+  const active=next||$('task');
+  active.focus({preventScroll:true});
+  if(active.scrollIntoView)active.scrollIntoView({block:'nearest'});
+ }
+}
+function reset(p,unseen=false){
+ problem=p;if(unseen)credited=false;
+ step=guided()?first():6;values={};placed={};selected=null;done=false;draw();
+}
+function wrong(msg,...keys){
+ feedback(msg,'bad');
+ for(const k of keys){const el=$('in-'+k);if(el)el.setAttribute('aria-invalid','true')}
+ const el=$('in-'+keys[0]);if(el)el.focus();
+}
+function next(msg){step++;draw(msg,true)}
+function check(){
+ if(done||guided()&&step===3)return;
+ const {a,b,c,g}=problem;
+ if(!guided()||step===6){
+  const validRoot=(s)=>{
+   const normalized=clean(s).replace(/^x=/,'');
+   const f=normalized.match(/^([+-]?\d{1,6})\/([+-]?\d{1,6})$/);
+   const scale=10**((normalized.split('.')[1]||'').length);
+   if(!f&&!/^[+-]?(?:\d{1,6}(?:\.\d{0,7})?|\.\d{1,7})$/.test(normalized))return null;
+   const n=f?+f[1]:Math.round(Number(normalized)*scale),d=f?+f[2]:scale;
+   if(!d||Math.abs(n/d)>100)return null;
+   const h=gcd(n,d),num=n/h,den=d/h;
+   if(Math.abs(den)>a||Math.abs(num)>Math.abs(c))return null;
+   return a*num*num+b*num*den+c*den*den===0?num/den:null;
+  };
+  const l=validRoot(values.r1),r=validRoot(values.r2),repeat=b*b===4*a*c;
+  if(l===null||r===null){const bad=['r1','r2'].filter(k=>validRoot(values[k])===null);return wrong('Check the highlighted solution'+(bad.length>1?'s':'')+'. Use exact values.',...bad)}
+  if(l===r&&!repeat)return wrong('Find the other solution.','r2');
+  done=true;
+  if(!credited){solved++;credited=true;record()}
+  draw('Correct! Both solutions satisfy the equation.',true);return;
+ }
+ if(step===0){
+  if(number('g')!==g)return wrong('Find the greatest common factor of all three coefficients.','g');
+  const match=clean(values.reduced).replace(/=0$/,'').match(/^([+-]?\d*x\^2)([+-]\d*x)([+-]\d+)$/);
+  if(!match||coefficient(match[1],2)!==a||coefficient(match[2],1)!==b||integer(match[3])!==c)return wrong('Divide all three terms by the GCF and keep their signs.','reduced');
+  return next('Correct. Use the reduced equation in the X.');
+ }
+ if(step===1){
+  const bad=['ac','b'].filter(k=>number(k)!==(k==='ac'?a*c:b));
+  if(bad.length)return wrong(bad.length===2?'Recheck the product and middle coefficient.':bad[0]==='ac'?'Check the product of a and c.':'Check the sign and value of b.',...bad);
+  return next('Correct. Now complete the sides of the X.');
+ }
+ if(step===2){
+  const m=number('m'),n=number('n');
+  if(m*n!==a*c||m+n!==b)return wrong(m*n===a*c?'The product is correct. Check the sum.':m+n===b?'The sum is correct. Check the product.':'Check both the product and the sum.','m','n');
+  placed={};selected=null;return next('Correct. Use the pair to split the middle term.');
+ }
+ if(step===4){
+  const [u,v,w,z]=outside(),prods=[u*w,v*w,u*z,v*z],expected=[a,number(placed.tr),number(placed.bl),c];
+  const invalid=headers.filter((k,i)=>!Number.isFinite([u,v,w,z][i]));
+  if(invalid.length)return wrong('Use an x term for the first factor on each edge and a constant for the second.',...invalid);
+  const bad=prods.findIndex((val,i)=>val!==expected[i]);
+  if(bad>=0)return wrong('Check the product in the '+['upper left','upper right','lower left','lower right'][bad]+' box.',headers[bad%2],headers[2+Math.floor(bad/2)]);
+  return next('Correct. The outside terms form two binomials.');
+ }
+ if(step===5){
+  const fs=factors();
+  if(!pairOK(values.f1,values.f2,(s,i)=>{const f=binomial(s);return f&&f[0]===fs[i][0]&&f[1]===fs[i][1]}))return wrong('Enter each binomial factor once, including its sign.','f1','f2');
+  next('Correct. Solve the two linear equations.');
+ }
+}
+$('exercise').onsubmit=e=>{e.preventDefault();check()};
+$('exercise').onkeydown=e=>{
+ if(e.key!=='Enter'||!e.target.dataset.key||e.isComposing)return;
+ const all=Array.from($('exercise').querySelectorAll('input:enabled'));
+ const fields=guided()?all:all.filter(el=>el.dataset.key.startsWith('r'));
+ const pos=fields.indexOf(e.target);
+ if(pos>=0&&pos<fields.length-1&&!fields[pos+1].value){e.preventDefault();fields[pos+1].focus()}
+};
+$('exercise').oninput=e=>{
+ const el=e.target,k=el.dataset.key;if(!k)return;
+ const at=el.selectionStart,format=s=>s.replace(/\^2/g,'²').replace(/-/g,'−');
+ const text=el.value,formatted=format(text);
+ if(text!==formatted){el.value=formatted;const next=format(text.slice(0,at)).length;el.setSelectionRange(next,next)}
+ values[k]=el.value;el.removeAttribute('aria-invalid');feedback();
+};
+$('worksheet').onclick=e=>{
+ if(!guided()||step!==3)return;
+ const src=e.target.closest('[data-source]'),dst=e.target.closest('[data-place]');
+ if(src&&!src.disabled){
+  selected=src.dataset.source===selected?null:src.dataset.source;displayProblem();
+  feedback(selected?'Now select a space in the box.':'');
+  if(selected)document.querySelector('.target:not(.filled)').focus({preventScroll:true});
+  return;
+ }
+ if(!dst)return;
+ const k=dst.dataset.place;
+ if(placed[k]){delete placed[k];selected=null;displayProblem();feedback('Term removed.');return}
+ if(!selected){feedback('Select a term or an integer in the X first.');return}
+ const ok=k==='tl'?selected==='a':k==='br'?selected==='c':['m','n'].includes(selected);
+ if(!ok){dst.classList.add('wrong');setTimeout(()=>dst.classList.remove('wrong'),650);return feedback('Try another space. Check the degree of the term.','bad')}
+ placed[k]=selected;selected=null;
+ if(Object.keys(placed).length===4){next('Correct. Now factor the rows and columns.');return}
+ displayProblem();feedback('Correct. Select another term.','good');
+ document.querySelector('[data-source]:enabled').focus({preventScroll:true});
+};
+$('hint').onclick=()=>{
+ const show=$('tip').hidden;$('tip').hidden=!show;$('hint').setAttribute('aria-expanded',show);
+ $('tip').innerHTML=tasks[step][1];
+ if(step===2&&problem.a*problem.c>0)$('tip').innerHTML='List factor pairs of the top number. A positive product means the two signs match. Use the bottom number to decide which sign.';
+ if(step===4)$('tip').innerHTML+=' For example, the two outside terms touching the upper left corner must multiply to '+atom(problem.a,2)+'.';
+ if(step===6&&problem.b**2===4*problem.a*problem.c)$('tip').innerHTML+=' This solution occurs twice. Enter it in both spaces.';
+};
+$('reset').onclick=()=>reset(problem);
+$('new').onclick=()=>reset(randomProblem(),true);
+$('prev').onclick=()=>{
+ if(step<=first()||done)return;
+ step--;selected=null;
+ if(step===3){placed={};for(const k of [...headers,'f1','f2','r1','r2'])delete values[k]}
+ draw('',true);
+};
+for(const k of modes.slice(1))$(k).onclick=()=>{if(!locked&&k!==mode){mode=k;reset(problem)}};
+$('kind').onchange=()=>{config.types=$('kind').value==='mixed'?types.slice():[$('kind').value];reset(randomProblem(),true)};
+$('sample').onclick=()=>reset(sample,true);
+window.addEventListener('resize',fit);
+let counterReady;
+function record(){
+ if(typeof MPStats==='undefined'||!MPStats.configured)return;
+ const id=MPStats.id();
+ if(!counterReady)counterReady=MPStats.stats().then(d=>!!d.skills&&!!d.skills.factoring).catch(()=>false);
+ counterReady.then(ready=>{if(ready)MPStats.count('factoring',id);else counterReady=null});
+}
+if(q.has('a')&&q.has('t')){
+ const back=new URL('../../',location.href);
+ for(const k of ['a','t'])back.searchParams.set(k,q.get(k));
+ $('back').href=back.href;$('back').hidden=false;
+}
+$('example').hidden=q.has('types')||!!locked;
+reset(q.has('types')||locked?randomProblem():sample,true);
+</script></body></html>
